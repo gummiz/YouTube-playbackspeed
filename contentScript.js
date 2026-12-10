@@ -1,4 +1,3 @@
-console.log('Content script running...');
 
 function getVideo() {
     return document.querySelector('#movie_player video.html5-main-video')
@@ -45,7 +44,6 @@ function showSpeedIndicator(speed) {
 function toggleSpeed(reset = false) {
     const video = getVideo();
     if (!video) {
-        console.log('No video element found');
         return;
     }
 
@@ -60,7 +58,6 @@ function toggleSpeed(reset = false) {
         else video.playbackRate = 1;
     }
 
-    console.log('Playback speed now:', video.playbackRate);
     showSpeedIndicator(video.playbackRate);
 }
 

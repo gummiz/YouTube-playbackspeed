@@ -130,14 +130,11 @@ document.addEventListener('ratechange', (event) => {
     if (event.target === getVideo()) updateButtonState(event.target.playbackRate);
 }, true);
 
-// Run on load
 addControlButtons();
 
-// Run on navigation (YouTube is SPA)
-const observer = new MutationObserver(() => {
-    addControlButtons();
-});
-observer.observe(document.body, { childList: true, subtree: true });
+document.addEventListener('loadedmetadata', (event) => {
+    if (event.target === getVideo()) addControlButtons();
+}, true);
 
 // Keyboard shortcuts — handled directly in the content script (capture phase bypasses
 // YouTube's stopPropagation). Covers QWERTY (KeyY) and QWERTZ (KeyZ) layouts.
